@@ -76,3 +76,8 @@ To help you get your feet wet and get you familiar with our contribution process
 ### License
 
 React is [MIT licensed](./LICENSE).
+
+### Joke
+
+Q: Why did the React component feel sad?
+A: Because it didn't get a callback.
