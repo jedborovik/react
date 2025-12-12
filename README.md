@@ -76,3 +76,9 @@ To help you get your feet wet and get you familiar with our contribution process
 ### License
 
 React is [MIT licensed](./LICENSE).
+
+### Joke
+
+Why did the React component feel lost?
+
+Because it didn't know where to `render`!
