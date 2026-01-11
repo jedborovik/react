@@ -64,12 +64,12 @@ function siftDown<T: Node>(heap: Heap<T>, node: T, i: number): void {
     const leftIndex = (index + 1) * 2 - 1;
     const left = heap[leftIndex];
     const rightIndex = leftIndex + 1;
-    const right = heap[rightIndex];
+    const right = rightIndex < length ? heap[rightIndex] : (undefined: any);
 
     // If the left or right node is smaller, swap with the smaller of those.
     if (compare(left, node) < 0) {
-      if (rightIndex < length && compare(right, left) < 0) {
-        heap[index] = right;
+      if (rightIndex < length && compare((right: any), left) < 0) {
+        heap[index] = (right: any);
         heap[rightIndex] = node;
         index = rightIndex;
       } else {
@@ -77,8 +77,8 @@ function siftDown<T: Node>(heap: Heap<T>, node: T, i: number): void {
         heap[leftIndex] = node;
         index = leftIndex;
       }
-    } else if (rightIndex < length && compare(right, node) < 0) {
-      heap[index] = right;
+    } else if (rightIndex < length && compare((right: any), node) < 0) {
+      heap[index] = (right: any);
       heap[rightIndex] = node;
       index = rightIndex;
     } else {
