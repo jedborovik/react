@@ -64,7 +64,10 @@ function siftDown<T: Node>(heap: Heap<T>, node: T, i: number): void {
     const leftIndex = (index + 1) * 2 - 1;
     const left = heap[leftIndex];
     const rightIndex = leftIndex + 1;
-    const right = heap[rightIndex];
+    // By checking if the index is within bounds before accessing the array,
+    // we avoid a V8 de-optimization (prototype chain lookup) that happens
+    // when accessing an out-of-bounds index.
+    const right = rightIndex < length ? heap[rightIndex] : (undefined: any);
 
     // If the left or right node is smaller, swap with the smaller of those.
     if (compare(left, node) < 0) {
