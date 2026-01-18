@@ -1,0 +1,3 @@
+## 2024-05-22 - V8 Out-of-Bounds Optimization
+**Learning:** In V8 and other JS engines, accessing an array index that is out of bounds (even if the return value `undefined` is handled) can cause the engine to de-optimize the function, treating the array as "holey" or performing expensive prototype chain lookups.
+**Action:** When iterating or accessing arrays in hot paths (like `SchedulerMinHeap`), explicitly guard against out-of-bounds access using `index < length` checks before access, rather than relying on the `undefined` result. Use `(undefined: any)` cast in Flow to satisfy type checkers when the value is guarded.
