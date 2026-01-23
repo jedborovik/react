@@ -31,10 +31,48 @@ export function pop<T: Node>(heap: Heap<T>): T | null {
   const first = heap[0];
   const last = heap.pop();
   if (last !== first) {
+    // Optimization: "Hole Sinking" / "Floyd's Heap Construction"
+    // Instead of swapping the last element down, we sink the hole to the bottom
+    // and then sift up the last element. This reduces the number of comparisons
+    // from 2*logN to ~1*logN.
+    let index = 0;
+    const length = heap.length;
+    const halfLength = length >>> 1;
+
+    while (index < halfLength) {
+      const leftIndex = (index + 1) * 2 - 1;
+      const left = heap[leftIndex];
+      const rightIndex = leftIndex + 1;
+
+      // If the left or right node is smaller, swap with the smaller of those.
+      // But here we only move the smaller child UP into the hole.
+      // We also guard against out-of-bounds access for the right child.
+      if (rightIndex < length) {
+        const right = heap[rightIndex];
+        if (compare(left, right) < 0) {
+           // left is smaller
+           // $FlowFixMe[incompatible-type]
+           heap[index] = left;
+           index = leftIndex;
+        } else {
+           // right is smaller
+           // $FlowFixMe[incompatible-type]
+           heap[index] = right;
+           index = rightIndex;
+        }
+      } else {
+         // Only left child exists
+         // $FlowFixMe[incompatible-type]
+         heap[index] = left;
+         index = leftIndex;
+      }
+    }
+
+    // Place the last element in the hole
     // $FlowFixMe[incompatible-type]
-    heap[0] = last;
+    heap[index] = last;
     // $FlowFixMe[incompatible-call]
-    siftDown(heap, last, 0);
+    siftUp(heap, last, index);
   }
   return first;
 }
@@ -51,38 +89,6 @@ function siftUp<T: Node>(heap: Heap<T>, node: T, i: number): void {
       index = parentIndex;
     } else {
       // The parent is smaller. Exit.
-      return;
-    }
-  }
-}
-
-function siftDown<T: Node>(heap: Heap<T>, node: T, i: number): void {
-  let index = i;
-  const length = heap.length;
-  const halfLength = length >>> 1;
-  while (index < halfLength) {
-    const leftIndex = (index + 1) * 2 - 1;
-    const left = heap[leftIndex];
-    const rightIndex = leftIndex + 1;
-    const right = heap[rightIndex];
-
-    // If the left or right node is smaller, swap with the smaller of those.
-    if (compare(left, node) < 0) {
-      if (rightIndex < length && compare(right, left) < 0) {
-        heap[index] = right;
-        heap[rightIndex] = node;
-        index = rightIndex;
-      } else {
-        heap[index] = left;
-        heap[leftIndex] = node;
-        index = leftIndex;
-      }
-    } else if (rightIndex < length && compare(right, node) < 0) {
-      heap[index] = right;
-      heap[rightIndex] = node;
-      index = rightIndex;
-    } else {
-      // Neither child is smaller. Exit.
       return;
     }
   }
