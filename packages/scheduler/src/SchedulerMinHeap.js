@@ -70,22 +70,21 @@ function siftDown<T: Node>(heap: Heap<T>, node: T, i: number): void {
     if (compare(left, node) < 0) {
       if (rightIndex < length && compare(right, left) < 0) {
         heap[index] = right;
-        heap[rightIndex] = node;
         index = rightIndex;
       } else {
         heap[index] = left;
-        heap[leftIndex] = node;
         index = leftIndex;
       }
     } else if (rightIndex < length && compare(right, node) < 0) {
       heap[index] = right;
-      heap[rightIndex] = node;
       index = rightIndex;
     } else {
       // Neither child is smaller. Exit.
+      heap[index] = node;
       return;
     }
   }
+  heap[index] = node;
 }
 
 function compare(a: Node, b: Node) {
