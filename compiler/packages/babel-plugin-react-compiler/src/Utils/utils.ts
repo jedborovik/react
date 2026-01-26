@@ -103,20 +103,36 @@ export function Set_union<T>(a: ReadonlySet<T>, b: ReadonlySet<T>): Set<T> {
 }
 
 export function Set_intersect<T>(sets: Array<ReadonlySet<T>>): Set<T> {
-  if (sets.length === 0 || sets.some(s => s.size === 0)) {
+  if (sets.length === 0) {
     return new Set();
-  } else if (sets.length === 1) {
-    return new Set(sets[0]);
   }
+
+  // Find the smallest set to iterate over
+  let minSize = Infinity;
+  let minIndex = -1;
+  for (let i = 0; i < sets.length; i++) {
+    const size = sets[i].size;
+    if (size === 0) {
+      return new Set();
+    }
+    if (size < minSize) {
+      minSize = size;
+      minIndex = i;
+    }
+  }
+
   const result: Set<T> = new Set();
-  const first = sets[0];
-  outer: for (const e of first) {
-    for (let i = 1; i < sets.length; i++) {
-      if (!sets[i].has(e)) {
+  const smallestSet = sets[minIndex];
+  outer: for (const item of smallestSet) {
+    for (let i = 0; i < sets.length; i++) {
+      if (i === minIndex) {
+        continue;
+      }
+      if (!sets[i].has(item)) {
         continue outer;
       }
     }
-    result.add(e);
+    result.add(item);
   }
   return result;
 }
