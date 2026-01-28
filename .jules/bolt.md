@@ -1,0 +1,1 @@
+## 2024-05-22 - [Scheduler] Heap Optimization\n**Learning:** Implementing 'Hole Sinking' in binary heap operations reduces array assignments by ~50% in the hot path. Guarding out-of-bounds access is critical for correctness even if JS allows it.\n**Action:** Apply hole sinking pattern to other heap implementations if they exist.
