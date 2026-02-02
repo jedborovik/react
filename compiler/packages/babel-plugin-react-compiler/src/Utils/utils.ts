@@ -108,10 +108,22 @@ export function Set_intersect<T>(sets: Array<ReadonlySet<T>>): Set<T> {
   } else if (sets.length === 1) {
     return new Set(sets[0]);
   }
+
+  let minSize = Infinity;
+  let minIndex = -1;
+  for (let i = 0; i < sets.length; i++) {
+    const size = sets[i].size;
+    if (size < minSize) {
+      minSize = size;
+      minIndex = i;
+    }
+  }
+
   const result: Set<T> = new Set();
-  const first = sets[0];
-  outer: for (const e of first) {
-    for (let i = 1; i < sets.length; i++) {
+  const smallestSet = sets[minIndex];
+  outer: for (const e of smallestSet) {
+    for (let i = 0; i < sets.length; i++) {
+      if (i === minIndex) continue;
       if (!sets[i].has(e)) {
         continue outer;
       }
