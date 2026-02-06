@@ -108,6 +108,7 @@ export function Set_intersect<T>(sets: Array<ReadonlySet<T>>): Set<T> {
   } else if (sets.length === 1) {
     return new Set(sets[0]);
   }
+  sets.sort((a, b) => a.size - b.size);
   const result: Set<T> = new Set();
   const first = sets[0];
   outer: for (const e of first) {
